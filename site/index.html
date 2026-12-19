@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheepdog: stop chasing clients for bank statements</title>
+  <meta name="description" content="Each client gets a private upload page listing exactly what you need, and Sheepdog sends polite reminders until it all arrives. For bookkeeping and accounting firms. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Sheepdog" class="logo" width="143" height="28">
+    <nav><a href="app/">Try the demo</a><a href="portal/">See a client's page</a><a href="https://github.com/amancollective/sheepdog">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Stop chasing clients for bank statements.</h1>
+      <p>Every month you email the same clients for the same documents, then email again. Sheepdog gives each client a private upload page listing exactly what you need, and sends polite reminders until it all arrives. They don't need an account; you just see the files come in.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="portal/">See a client's page</a></p>
+      <img class="shot" src="example.png" alt="The Sheepdog dashboard listing clients and what each still owes, beside a phone showing a client's upload page with what's needed and what's been received." width="1200" height="760">
+    </section>
+    <section>
+      <h2>What it does</h2>
+      <ul>
+        <li><b>A page per client.</b> One private link shows them exactly what you need, by when. They tap, pick the file from their phone or computer, and it's done.</li>
+        <li><b>Reminders that stop on their own.</b> A few days before the due date, on the day, then every few days until it arrives. The moment they upload, the reminders stop.</li>
+        <li><b>Monthly requests.</b> Set up a client's bank and card statements once, and Sheepdog asks for them again on the 1st of every month.</li>
+        <li><b>"I don't have this."</b> Clients can say so with a reason, instead of going quiet.</li>
+        <li><b>Everything in one place.</b> See who owes what, download files one by one or all at once, and ask again if something's wrong.</li>
+      </ul>
+    </section>
+    <section id="install">
+      <h2>Install it</h2>
+      <p>Sheepdog is a small Node app with no dependencies. Run it on Render, with Docker, or on a server you already have, and connect Resend or Postmark to send the emails. The <a href="https://github.com/amancollective/sheepdog#install-it">README</a> walks through each step.</p>
+    </section>
+    <section>
+      <h2>Want help?</h2>
+      <p>Sheepdog is made by Aman Dudeja. To get it set up for your firm, or the rest of your finance function handled by a fractional CFO, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Sheepdog is open source under the GNU AGPL.</footer>
+</body>
+</html>

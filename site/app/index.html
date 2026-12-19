@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sheepdog</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../app/app.css">
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form id="login-form" class="card login-card" novalidate>
+      <img src="../logo.svg" alt="Sheepdog" class="logo" width="143" height="28">
+      <p id="login-lead" class="quiet">Sign in to see what your clients have sent.</p>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <p id="demo-note" class="demo-note" hidden>This is a demo with made-up clients. Nothing is emailed or saved. <a href="../portal/#demo">See what a client sees</a>.</p>
+    <header class="top">
+      <a href="#" id="home-link" aria-label="All clients"><img src="../logo.svg" alt="Sheepdog" class="logo" width="143" height="28"></a>
+      <div class="right"><button id="settings-btn" class="btn small" type="button">Settings</button><button id="logout" class="btn small" type="button" hidden>Sign out</button></div>
+    </header>
+    <main class="main">
+      <p id="email-warning" class="card warn" hidden>No email service is set up, so Sheepdog can't send requests or reminders. It shows each email for you to copy instead. The README explains how to connect Resend or Postmark.</p>
+
+      <section id="home" hidden>
+        <div class="row-head">
+          <div><h1>Clients</h1><p class="quiet" id="home-lead"></p></div>
+          <button id="add-client" class="btn primary" type="button">Add a client</button>
+        </div>
+        <form id="client-form" class="card form" hidden novalidate>
+          <h2 id="cf-title">Add a client</h2>
+          <div class="grid3">
+            <label>Business name<input name="name" placeholder="Riverside Bakery"></label>
+            <label>Contact's name<input name="contactName" placeholder="Maria Lopez"></label>
+            <label>Contact's email<input name="email" type="email" placeholder="maria@example.com"></label>
+          </div>
+          <p id="cf-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="btn primary" type="submit">Save</button><button id="cf-cancel" class="btn" type="button">Cancel</button></div>
+        </form>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Client</th><th>Waiting for</th><th>To review</th><th>Next due</th><th>Last upload</th></tr></thead><tbody id="clients"></tbody></table></div>
+        <label class="check mute"><input type="checkbox" id="show-archived"> Show archived clients</label>
+      </section>
+
+      <section id="client" hidden>
+        <div><button id="back" class="btn small" type="button">← All clients</button></div>
+        <div class="row-head">
+          <div><h1 id="c-name"></h1><p class="quiet" id="c-contact"></p></div>
+          <div class="actions">
+            <button id="send" class="btn primary" type="button">Email the request</button>
+            <button id="edit-client" class="btn" type="button">Edit</button>
+          </div>
+        </div>
+        <div class="card link-box">
+          <div><b>Upload page</b><p class="mute">Send this link to the client. It needs no account. Anyone with it can upload to this client, so share it only with them.</p></div>
+          <div class="copy-row"><code id="c-link" class="mono"></code><button class="btn small" type="button" id="copy-link">Copy</button><button class="btn small" type="button" id="new-link">New link</button></div>
+        </div>
+        <div id="email-out" class="card" hidden><h2>Email to send</h2><p class="mute" id="eo-to"></p><p><b id="eo-subject"></b></p><pre id="eo-text" class="email"></pre><button class="btn small" type="button" id="copy-email">Copy the email</button></div>
+
+        <div class="card">
+          <div class="row-head"><h2>Requests</h2><span class="mute" id="c-counts"></span></div>
+          <div id="items"></div>
+          <form id="item-form" class="add-row" novalidate>
+            <label>What you need<input name="title" list="common" placeholder="December bank statement"></label>
+            <label>Due<input name="dueDate" type="date"></label>
+            <label>Note for the client <span class="hint">optional</span><input name="note" placeholder="For the account ending 4410"></label>
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <datalist id="common"></datalist>
+          <p id="if-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h2>Every month</h2>
+            <p class="mute">On the 1st, Sheepdog asks for these again. {month} becomes last month's name.</p>
+            <div id="monthly"></div>
+            <div class="actions"><button id="add-monthly" class="btn small" type="button">Add one</button><button id="save-monthly" class="btn small primary" type="button">Save</button></div>
+          </div>
+          <div class="card">
+            <h2>Emails and activity</h2>
+            <label class="check"><input type="checkbox" id="paused"> Pause reminders for this client</label>
+            <ul class="log" id="log"></ul>
+          </div>
+        </div>
+        <div class="actions"><a id="zip" class="btn small" href="#" download>Download every file</a><button id="archive" class="btn small" type="button">Archive</button><button id="delete-client" class="btn small danger" type="button">Delete client and files</button></div>
+      </section>
+
+      <section id="settings" hidden>
+        <div><button id="settings-back" class="btn small" type="button">← All clients</button></div>
+        <h1>Settings</h1>
+        <form id="settings-form" class="card form" novalidate>
+          <h2>Your firm</h2>
+          <div class="grid2">
+            <label>Firm name <span class="hint">Shown on clients' upload pages.</span><input name="name"></label>
+            <label>Sign-off for emails<input name="signature" placeholder="Dana at Northside Books"></label>
+            <label>Replies go to <span class="hint">Your email, so clients can reply.</span><input name="replyTo" type="email"></label>
+            <label>Tell me about uploads at <span class="hint">Optional. One email per batch of uploads.</span><input name="notify" type="email"></label>
+          </div>
+          <h2>Reminders</h2>
+          <div class="grid2">
+            <label>Days before the due date <span class="hint">0 for none.</span><input name="beforeDays" type="number" min="0" max="30"></label>
+            <label>Then, once overdue, every <span class="hint">days. 0 for none.</span><input name="everyDaysOverdue" type="number" min="0" max="30"></label>
+            <label>No more than <span class="hint">reminders per request.</span><input name="maxReminders" type="number" min="0" max="20"></label>
+            <label>Send at <span class="hint">hour of the day, 0 to 23.</span><input name="hour" type="number" min="0" max="23"></label>
+            <label class="check"><input name="onDue" type="checkbox"> Remind on the due date too</label>
+            <label>Time zone<input name="timezone" placeholder="America/Chicago"></label>
+          </div>
+          <h2>Keeping files</h2>
+          <label>Delete files this many days after you mark a request done <span class="hint">0 keeps them forever. Download what you need first.</span><input name="retentionDays" type="number" min="0" max="3650"></label>
+          <p id="sf-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="../app/app.js"></script>
+</body>
+</html>

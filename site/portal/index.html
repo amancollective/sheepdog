@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Upload your documents</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../portal/portal.css">
+</head>
+<body>
+  <header class="bar"><span id="firm">Your bookkeeper</span></header>
+  <main class="wrap">
+    <p id="demo-note" class="note" hidden>This is a demo. Nothing you upload here goes anywhere.</p>
+    <div id="loading" class="quiet">Loading…</div>
+    <div id="broken" class="card" hidden><h1>This link doesn't work</h1><p id="broken-msg" class="quiet"></p></div>
+    <div id="page" hidden>
+      <h1 id="hello"></h1>
+      <p class="quiet" id="lead"></p>
+      <div id="progress" class="progress" aria-live="polite"></div>
+      <div id="items"></div>
+      <div class="card other">
+        <h2>Send something else</h2>
+        <p class="quiet">Have another document for us? Say what it is, then upload it.</p>
+        <form id="other-form" class="row" novalidate>
+          <input id="other-title" placeholder="Receipts from the trade show" aria-label="What you're sending">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <p id="other-error" class="error" role="alert" hidden></p>
+      </div>
+      <p class="mute small">Files go straight to <span id="firm2">your bookkeeper</span> and nobody else can see them. PDFs, photos, spreadsheets, Word files, bank exports and zips are fine, up to <span id="maxmb">25</span> MB each.</p>
+    </div>
+  </main>
+  <footer class="foot">Sent with <img src="../logo-on-light.svg" alt="Sheepdog" width="80" height="16"></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="../portal/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+@font-face { font-family: 'Gabarito'; src: url('../fonts/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --bg: #2B2A6B; --card: #34337A; --soft: #3D3C88; --ink: #FFFFFF; --body: #C9C8F0; --mute: #A9A8DC; --line: #45448F; --line2: #5554A3; --fleece: #FFD36E; --fleece-h: #FFE09A; --mint: #6EE7B7; --red: #FF9B9B; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 'Gabarito', system-ui, sans-serif; }
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; font-weight: 700; }
+h1 { font-size: 28px; } h2 { font-size: 20px; } h3 { font-size: 16px; }
+p { margin: 0 0 10px; }
+a { color: var(--fleece); text-underline-offset: 3px; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+.quiet { color: var(--body); }
+.mute { color: var(--mute); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.btn { font: inherit; font-weight: 650; color: var(--ink); background: var(--soft); border: 1px solid var(--line2); border-radius: 11px; padding: 8px 15px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { border-color: var(--fleece); }
+.btn.primary { background: var(--fleece); border-color: var(--fleece); color: var(--bg); }
+.btn.primary:hover { background: var(--fleece-h); }
+.btn.danger { color: var(--red); }
+.btn.small { padding: 4px 11px; font-size: 14px; }
+.btn[disabled] { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--fleece); outline-offset: 2px; }
+input, textarea, select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 11px; width: 100%; }
+input:focus, textarea:focus, select:focus { border-color: var(--fleece); outline: none; }
+input[type=checkbox] { width: auto; accent-color: var(--fleece); }
+label { display: grid; gap: 5px; font-weight: 650; }
+label .hint, .hint { font-weight: 400; color: var(--mute); font-size: 13.5px; }
+label.check { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+.error { color: var(--red); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--fleece); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 700; z-index: 10; max-width: 90vw; }
